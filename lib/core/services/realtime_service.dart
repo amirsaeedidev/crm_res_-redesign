@@ -52,7 +52,6 @@ class RealtimeService {
   /// Unsubscribes from a specific realtime channel.
   static void unsubscribe(RealtimeChannel channel) {
     SupabaseService.client.removeChannel(channel);
-    // Changed from channel.name to channel.topic for supabase_flutter v2
-    LoggerService.info('Unsubscribed from channel: ${channel.topic}');
+    LoggerService.info('Unsubscribed from realtime channel');
   }
 }

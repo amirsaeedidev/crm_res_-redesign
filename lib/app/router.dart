@@ -24,7 +24,6 @@ import '../features/tables/screens/tables_grid_screen.dart';
 
 class AppRouter {
   static final _rootNavigatorKey = GlobalKey<NavigatorState>();
-  static final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
   // Fixed: Changed from a getter to a static final field to prevent
   // the router from being recreated on every UI rebuild (e.g., Theme change),

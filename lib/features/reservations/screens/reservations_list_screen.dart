@@ -3,13 +3,11 @@ import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_sizes.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/app_loading.dart';
 import '../../../core/widgets/app_search.dart';
 import '../../../core/widgets/custom_chip.dart';
 import '../../../models/reservation_model.dart';
 // import '../../../providers/reservations_provider.dart';
 import '../../../shared/widgets/empty_widget.dart';
-import '../../../shared/widgets/error_widget.dart' as app_error;
 
 class ReservationsListScreen extends StatefulWidget {
   const ReservationsListScreen({super.key});
@@ -108,25 +106,9 @@ class _ReservationsListScreenState extends State<ReservationsListScreen> {
 
   // Dummy provider data for structure. Replace with Consumer<ReservationsProvider>
   Widget _buildContent(BuildContext context) {
-    final bool isLoading = false;
-    final String? error = null;
     final List<ReservationModel> reservations = [];
-    final bool isEmpty = reservations.isEmpty && !isLoading && error == null;
 
-    if (isLoading) {
-      return const Center(child: AppLoading());
-    }
-
-    if (error != null) {
-      return app_error.AppErrorWidget(
-        message: error,
-        onRetry: () {
-          // context.read<ReservationsProvider>().fetchReservations();
-        },
-      );
-    }
-
-    if (isEmpty) {
+    if (reservations.isEmpty) {
       return const EmptyWidget(
         title: 'No Reservations Found',
         message: 'There are no reservations matching your criteria.',
